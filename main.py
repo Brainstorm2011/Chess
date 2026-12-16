@@ -132,7 +132,7 @@ def checkEnd(piece, start, end):
 def checkPawn(r1, f1, r2, f2):
     global board, turn
     parity = 1 if turn % 2 == 1 else -1
-    if r1 == r2:
+    if r1 == r2 and board[8 - f2][r2] == '':
         if f1 + (1 * parity) == f2:
             return True
         else: 
