@@ -5,7 +5,7 @@ screen = pg.display.set_mode((640, 640))
 
 DARK, LIGHT = (0, 130, 163), (0, 190, 185)
 
-HOME_ROW = ['R', 'N', 'B', 'K', 'Q', 'B', 'N', 'R']
+HOME_ROW = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
 
 bPawn = pg.image.load("blackPawn.png").convert_alpha()
 wPawn = pg.image.load("whitePawn.png").convert_alpha()
@@ -104,7 +104,7 @@ def checkStart(piece, start):
     r, f = start[0], int(start[1])
     letters = 'abcdefgh'
     r = letters.index(r)
-    if board[f - 1][r - 1] == piece:
+    if board[8 - f][8 - r] == piece:
         return False
     else:
         return True
@@ -116,22 +116,30 @@ def checkEnd(start, end):
     r1 = letters.index(r1)
     r2, f2 = end[0], int(end[1])
     r2 = letters.index(r2)
-    board[f2 - 1][r2 - 1] = board[f1 - 1][r1 - 1]
-    board[f1 - 1][r1 - 1] = ''
+    board[8 - f2][8 - r2] = board[8 - f1][8 - r1]
+    board[8 - f1][8 - r1] = ''
     
 
 turn = 1
 
 run = True
+
+createBoard()
+drawPieces(screen, board)
+pg.display.flip()
+
 while run:
+    getMove(turn)
+    
     createBoard()
     drawPieces(screen, board)
+    
+    pg.display.flip()
     
     for e in pg.event.get():
         if e.type == pg.QUIT:
             run = False
             
-    getMove(turn)
     turn += 1
 
     pg.display.flip()
