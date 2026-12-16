@@ -2,6 +2,11 @@ import pygame as pg
 
 DARK, LIGHT = (101, 67, 33), (255, 253, 137)
 
+class Piece:
+    def __init__(self, colour):
+        self.colour = colour
+    
+
 
 def createBoard():
     global DARK, LIGHT
