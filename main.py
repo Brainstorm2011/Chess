@@ -6,7 +6,11 @@ class Piece:
     def __init__(self, colour):
         self.colour = colour
     
-
+class Pawn(Piece):
+    def __init__(self, rank, file, colour):
+        self.rank = rank
+        self.file = file
+        self.__init__(self, colour)
 
 def createBoard():
     global DARK, LIGHT
