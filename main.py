@@ -98,7 +98,7 @@ def getMove(turn):
         getMove(turn)
         return False
     end = input(f"Enter piece's algebraic location to move to i.e. c7: ")
-    if len(start) != 2 or checkEnd(start, end):
+    if len(start) != 2 or checkEnd(piece, start, end):
         print("Not a valid location for that piece")
         getMove(turn)
         return False
@@ -113,16 +113,41 @@ def checkStart(piece, start):
     else:
         return True
     
-def checkEnd(start, end):
+def checkEnd(piece, start, end):
     global board
     r1, f1 = start[0], int(start[1])
     letters = 'abcdefgh'
     r1 = letters.index(r1)
     r2, f2 = end[0], int(end[1])
     r2 = letters.index(r2)
-    board[8 - f2][r2] = board[8 - f1][r1]
-    board[8 - f1][r1] = ''
+    movePossible = True
+    if piece.lower() == "p":
+        movePossible = checkPawn(r1, f1, r2, f2)
+    if movePossible:
+        board[8 - f2][r2] = board[8 - f1][r1]
+        board[8 - f1][r1] = ''
+    else:
+        return True
     
+def checkPawn(r1, f1, r2, f2):
+    global board, turn
+    parity = 1 if turn % 2 == 1 else -1
+    if r1 == r2:
+        if f1 + (1 * parity) == f2:
+            return True
+        else: 
+            if f1 == (4.5 - (2.5 * parity)) and f1 + (2 * parity) == f2:
+                return True
+            else:
+                return False
+    else: 
+        if board[8 - f2][r2] != '':
+            if f1 + (1 * parity) == f2 and (r1 + 1 == r2 or r1 - 1 == r2):
+                return True
+            else:
+                return False
+        else:
+            return False
 
 turn = 1
 
