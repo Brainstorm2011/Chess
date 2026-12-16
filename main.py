@@ -84,6 +84,10 @@ def drawPieces(screen, board):
 def getMove(turn):
     global board
     piece = input(f"Enter the algebraic piece letter for {"white" if turn % 2 == 1 else "black"}'s turn: ")
+    if turn % 2 == 1:
+        piece = piece.upper()
+    else:
+        piece = piece.lower()
     if len(piece) != 1:
         print("Not a valid piece")
         getMove(turn)
@@ -104,7 +108,7 @@ def checkStart(piece, start):
     r, f = start[0], int(start[1])
     letters = 'abcdefgh'
     r = letters.index(r)
-    if board[8 - f][8 - r] == piece:
+    if board[8 - f][r] == piece:
         return False
     else:
         return True
@@ -116,8 +120,8 @@ def checkEnd(start, end):
     r1 = letters.index(r1)
     r2, f2 = end[0], int(end[1])
     r2 = letters.index(r2)
-    board[8 - f2][8 - r2] = board[8 - f1][8 - r1]
-    board[8 - f1][8 - r1] = ''
+    board[8 - f2][r2] = board[8 - f1][r1]
+    board[8 - f1][r1] = ''
     
 
 turn = 1
