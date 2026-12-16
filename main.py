@@ -36,16 +36,6 @@ for i in range(8):
         else:
             board[i].append("")
 
-class Piece:
-    def __init__(self, colour):
-        self.colour = colour
-    
-class Pawn(Piece):
-    def __init__(self, rank, file, colour):
-        self.rank = rank
-        self.file = file
-        self.__init__(self, colour)
-
 def createBoard():
     global DARK, LIGHT
     
@@ -90,18 +80,59 @@ def drawPieces(screen, board):
                     screen.blit(wKing, ((squIdx * 80), (ranIdx * 80)))
                 case _:
                     pass
+
+def getMove(turn):
+    global board
+    piece = input(f"Enter the algebraic piece letter for {"white" if turn % 2 == 1 else "black"}'s turn: ")
+    if len(piece) != 1:
+        print("Not a valid piece")
+        getMove(turn)
+        return False
+    start = input(f"Enter piece's algebraic location i.e. g3: ")
+    if len(start) != 2 or checkStart(piece, start):
+        print("Not a valid location for that piece")
+        getMove(turn)
+        return False
+    end = input(f"Enter piece's algebraic location to move to i.e. c7: ")
+    if len(start) != 2 or checkEnd(start, end):
+        print("Not a valid location for that piece")
+        getMove(turn)
+        return False
+
+def checkStart(piece, start):
+    global board
+    r, f = start[0], int(start[1])
+    letters = 'abcdefgh'
+    r = letters.index(r)
+    if board[f - 1][r - 1] == piece:
+        return False
+    else:
+        return True
+    
+def checkEnd(start, end):
+    global board
+    r1, f1 = start[0], int(start[1])
+    letters = 'abcdefgh'
+    r1 = letters.index(r1)
+    r2, f2 = end[0], int(end[1])
+    r2 = letters.index(r2)
+    board[f2 - 1][r2 - 1] = board[f1 - 1][r1 - 1]
+    board[f1 - 1][r1 - 1] = ''
     
 
+turn = 1
 
 run = True
 while run:
     createBoard()
-    
     drawPieces(screen, board)
     
     for e in pg.event.get():
         if e.type == pg.QUIT:
             run = False
+            
+    getMove(turn)
+    turn += 1
 
     pg.display.flip()
             
