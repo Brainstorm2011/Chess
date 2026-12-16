@@ -1,2 +1,3 @@
-from pygame import *
+import pygame as pg
 
+pg.init()
