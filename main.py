@@ -1,4 +1,5 @@
 import pygame as pg
+import math
 
 pg.init()
 screen = pg.display.set_mode((640, 640))
@@ -123,6 +124,10 @@ def checkEnd(piece, start, end):
     movePossible = True
     if piece.lower() == "p":
         movePossible = checkPawn(r1, f1, r2, f2)
+    elif piece.lower() == "r":
+        movePossible = checkRook(r1, f1, r2, f2)
+    else:
+        pass
     if movePossible:
         board[8 - f2][r2] = board[8 - f1][r1]
         board[8 - f1][r1] = ''
@@ -148,6 +153,31 @@ def checkPawn(r1, f1, r2, f2):
                 return False
         else:
             return False
+        
+def checkRook(r1, f1, r2, f2):
+    global board
+    if r1 == r2 ^ f1 == f2:
+        vertical = False
+        if r1 == r2:
+            vertical = True
+        if vertical:
+            dir = 1 if f2 > f1 else -1
+            blockade = False
+            for i in range(math.abs(f2 - f1) - 1):
+                if board[(f1 + i + 1) * dir][r1] != "":
+                    blockade = True
+                    break
+            return not blockade
+        else:
+            dir = 1 if r2 > r1 else -1
+            blockade = False
+            for i in range(math.abs(r2 - r1) - 1):
+                if board[f1][(r1 + i + 1) * dir] != "":
+                    blockade = True
+                    break
+            return not blockade
+    else:
+        return False
 
 turn = 1
 
@@ -169,7 +199,7 @@ while run:
         if e.type == pg.QUIT:
             run = False
             
-    turn += 1
+    turn += 2
 
     pg.display.flip()
             
