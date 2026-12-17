@@ -146,7 +146,7 @@ def checkPawn(r1, f1, r2, f2):
             else:
                 return False
     else: 
-        if board[8 - f2][r2] != '':
+        if board[8 - f2][r2] != '' and (board[8 - f2][r2].islower() * parity):
             if f1 + (1 * parity) == f2 and (r1 + 1 == r2 or r1 - 1 == r2):
                 return True
             else:
