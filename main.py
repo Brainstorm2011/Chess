@@ -154,30 +154,31 @@ def checkPawn(r1, f1, r2, f2):
             return False
         
 def checkRook(r1, f1, r2, f2):
-    global board
-    if (r1 == r2) != (f1 == f2):
-        print("vertical")
-        vertical = False
-        if r1 == r2:
-            vertical = True
-        if vertical:
-            dir = 1 if f2 > f1 else -1
-            blockade = False
-            for i in range(abs(f2 - f1) - 2):
-                if board[(f1 + i + 1) * dir][r1] != "":
-                    blockade = True
-                    break
-            return not blockade
-        else:
-            dir = 1 if r2 > r1 else -1
-            blockade = False
-            for i in range(abs(r2 - r1) - 1):
-                if board[f1][(r1 + i + 1) * dir] != "":
-                    blockade = True
-                    break
-            return not blockade
-    else:
+    global board, turn
+    whiteTurn = (turn % 2 == 1)
+
+    if (r1 == r2) == (f1 == f2):
         return False
+    if r1 == r2:
+        fStep = 1 if f2 > f1 else -1
+        for k in range(1, abs(f2 - f1)):
+            row = 8 - (f1 + k * fStep)
+            if board[row][r1] != "":
+                return False
+    else:
+        row = 8 - f1
+        step_r = 1 if r2 > r1 else -1
+        for k in range(1, abs(r2 - r1)):
+            col = r1 + k * step_r
+            if board[row][col] != "":
+                return False
+            
+    dest_piece = board[8 - f2][r2]
+    if dest_piece != "":
+        if dest_piece.isupper() == whiteTurn:
+            return False
+
+    return True
 
 turn = 1
 
@@ -199,7 +200,7 @@ while run:
         if e.type == pg.QUIT:
             run = False
             
-    turn += 1
+    turn += 2
 
     pg.display.flip()
             
