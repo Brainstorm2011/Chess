@@ -1,5 +1,4 @@
 import pygame as pg
-import math
 
 pg.init()
 screen = pg.display.set_mode((640, 640))
@@ -156,14 +155,15 @@ def checkPawn(r1, f1, r2, f2):
         
 def checkRook(r1, f1, r2, f2):
     global board
-    if r1 == r2 ^ f1 == f2:
+    if (r1 == r2) != (f1 == f2):
+        print("vertical")
         vertical = False
         if r1 == r2:
             vertical = True
         if vertical:
             dir = 1 if f2 > f1 else -1
             blockade = False
-            for i in range(math.abs(f2 - f1) - 1):
+            for i in range(abs(f2 - f1) - 2):
                 if board[(f1 + i + 1) * dir][r1] != "":
                     blockade = True
                     break
@@ -171,7 +171,7 @@ def checkRook(r1, f1, r2, f2):
         else:
             dir = 1 if r2 > r1 else -1
             blockade = False
-            for i in range(math.abs(r2 - r1) - 1):
+            for i in range(abs(r2 - r1) - 1):
                 if board[f1][(r1 + i + 1) * dir] != "":
                     blockade = True
                     break
@@ -199,7 +199,7 @@ while run:
         if e.type == pg.QUIT:
             run = False
             
-    turn += 2
+    turn += 1
 
     pg.display.flip()
             
