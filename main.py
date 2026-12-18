@@ -173,13 +173,19 @@ def checkRook(r1, f1, r2, f2):
             if board[row][col] != "":
                 return False
             
-    dest_piece = board[8 - f2][r2]
-    if dest_piece != "":
-        if dest_piece.isupper() == whiteTurn:
+    destPiece = board[8 - f2][r2]
+    if destPiece != "":
+        if destPiece.isupper() == whiteTurn:
             return False
 
     return True
 
+def checkKnight(r1, f1, r2, f2):
+    global board, turn
+    if abs(r1 - r2) > 2 or abs(f1, f2) > 2:
+        return False
+    return True
+    
 turn = 1
 
 run = True
