@@ -83,7 +83,7 @@ def drawPieces(screen, board):
 
 def getMove(turn):
     global board
-    piece = input(f"Enter the algebraic piece letter for {"white" if turn % 2 == 1 else "black"}'s turn: ")
+    piece = input(f"Enter the algebraic piece letter for {'white' if turn % 2 == 1 else 'black'}'s turn: ")
     if len(piece) != 1:
         print("Not a valid piece")
         getMove(turn)
