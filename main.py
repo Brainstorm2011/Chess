@@ -150,6 +150,8 @@ def checkEnd(piece, start, end):
             movePossible = checkKnight(r1, f1, r2, f2)
         case 'b':
             movePossible = checkBishop(r1, f1, r2, f2)
+        case 'q':
+            movePossible = checkQueen(r1, f1, r2, f2)
         case _:
             pass
     if movePossible:
@@ -241,6 +243,9 @@ def checkBishop(r1, f1, r2, f2):
          if board[8 - f2][r2].islower():
              return False
     return True
+
+def checkQueen(r1, f1, r2, f2):
+    return checkRook(r1, f1, r2, f2) or checkBishop(r1, f1, r2, f2)
     
 turn = 1
 
