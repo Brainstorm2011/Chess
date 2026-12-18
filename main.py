@@ -246,6 +246,23 @@ def checkBishop(r1, f1, r2, f2):
 
 def checkQueen(r1, f1, r2, f2):
     return checkRook(r1, f1, r2, f2) or checkBishop(r1, f1, r2, f2)
+
+def checkKing(r1, f1, r2, f2):
+    global board, turn
+    dr = abs(r2 - r1)
+    df = abs(f2 - f1)
+    if dr > 1 or df > 1 or (dr == 0 and df == 0):
+        return False
+    if turn % 2 == 1:
+        if board[8 - f2][r2].isupper():
+            return False
+        else:
+            if board[8 - f2][r2].islower():
+                return False
+            
+    return True
+    
+    
     
 turn = 1
 
