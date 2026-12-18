@@ -83,21 +83,20 @@ def drawPieces(screen, board):
 
 def getMove(turn):
     global board
-    piece = input(f"Enter the algebraic piece letter for {"white" if turn % 2 == 1 else "black"}'s turn: ")
+    move = input(f"Enter the algebraic notaation for piece movement including starting square i.e. Ng1f3: ")
+    if len(move) != 5:
+        print("Not a valid move")
+        getMove(turn)
+        return False
+    piece, start, end = [move[0], move[1] + move[2], move[3] + move[4]]
     if turn % 2 == 1:
         piece = piece.upper()
     else:
         piece = piece.lower()
-    if len(piece) != 1:
-        print("Not a valid piece")
-        getMove(turn)
-        return False
-    start = input(f"Enter piece's algebraic location i.e. g3: ")
     if len(start) != 2 or checkStart(piece, start):
         print("Not a valid location for that piece")
         getMove(turn)
         return False
-    end = input(f"Enter piece's algebraic location to move to i.e. c7: ")
     if len(start) != 2 or checkEnd(piece, start, end):
         print("Not a valid location for that piece")
         getMove(turn)
@@ -197,6 +196,9 @@ def checkKnight(r1, f1, r2, f2):
         if board[8 - f2][r2].islower():
             return False
     return True
+
+def checkBishop():
+    pass
     
 turn = 1
 
