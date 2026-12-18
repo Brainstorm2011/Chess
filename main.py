@@ -284,7 +284,7 @@ while run:
         if e.type == pg.QUIT:
             run = False
             
-    turn += 2
+    turn += 1
 
     pg.display.flip()
             
