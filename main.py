@@ -102,9 +102,13 @@ def drawPieces(screen, board):
                 case _:
                     pass
 
-def getMove(turn):
-    global board
+def getMove():
+    global board, turn, run
     move = input(f"Enter the algebraic notation for piece movement for {'white' if turn % 2 == 1 else 'black'}'s turn including starting square i.e. Ng1f3: ")
+    if move == "skip":
+        turn += 1
+    if move == "end":
+        run = False
     if len(move) != 5:
         print("Not a valid move")
         getMove(turn)
@@ -279,7 +283,7 @@ drawPieces(screen, board)
 pg.display.flip()
 
 while run:
-    getMove(turn)
+    getMove()
     
     createBoard()
     drawPieces(screen, board)
