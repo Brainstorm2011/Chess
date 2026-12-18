@@ -104,7 +104,7 @@ def drawPieces(screen, board):
 
 def getMove(turn):
     global board
-    move = input(f"Enter the algebraic notaation for piece movement including starting square i.e. Ng1f3: ")
+    move = input(f"Enter the algebraic notation for piece movement for {'white' if turn % 2 == 1 else 'black'}'s turn including starting square i.e. Ng1f3: ")
     if len(move) != 5:
         print("Not a valid move")
         getMove(turn)
