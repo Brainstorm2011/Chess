@@ -168,9 +168,9 @@ def checkRook(r1, f1, r2, f2):
                 return False
     else:
         row = 8 - f1
-        step_r = 1 if r2 > r1 else -1
+        rStep = 1 if r2 > r1 else -1
         for k in range(1, abs(r2 - r1)):
-            col = r1 + k * step_r
+            col = r1 + k * rStep
             if board[row][col] != "":
                 return False
             
@@ -197,8 +197,26 @@ def checkKnight(r1, f1, r2, f2):
             return False
     return True
 
-def checkBishop():
-    pass
+def checkBishop(r1, f1, r2, f2):
+    global board, turn
+    dr = r2 - r1
+    df = f2 - f1
+    if abs(dr) != abs(df):
+        return False
+    xStep = 1 if df > 0 else -1
+    yStep = 1 if dr > 0 else -1
+    for i in range(1, abs(dr)):
+        col = r1 + i * yStep
+        row = 8 - (f1 + i * xStep)
+        if board[row][col] != "":
+            return False
+    if turn % 2 == 1:
+         if board[8 - f2][r2].isupper():
+              return False
+    else:
+         if board[8 - f2][r2].islower():
+             return False
+    return True
     
 turn = 1
 
