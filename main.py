@@ -152,6 +152,8 @@ def checkEnd(piece, start, end):
             movePossible = checkBishop(r1, f1, r2, f2)
         case 'q':
             movePossible = checkQueen(r1, f1, r2, f2)
+        case 'k':
+            movePossible = checkKing(r1, f1, r2, f2)
         case _:
             pass
     if movePossible:
