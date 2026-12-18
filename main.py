@@ -116,10 +116,86 @@ def checkEnd(start, end):
     r1 = letters.index(r1)
     r2, f2 = end[0], int(end[1])
     r2 = letters.index(r2)
-    board[8 - f2][8 - r2] = board[8 - f1][8 - r1]
-    board[8 - f1][8 - r1] = ''
+    movePossible = True
+    match piece.lower():
+        case 'p':
+            movePossible = checkPawn(r1, f1, r2, f2)
+        case 'r':
+            movePossible = checkRook(r1, f1, r2, f2)
+        case 'n':
+            movePossible = checkKnight(r1, f1, r2, f2)
+        case 'b':
+            movePossible = checkBishop(r1, f1, r2, f2)
+        case 'q':
+            movePossible = checkQueen(r1, f1, r2, f2)
+        case 'k':
+            movePossible = checkKing(r1, f1, r2, f2)
+        case _:
+            pass
+    if movePossible:
+        board[8 - f2][r2] = board[8 - f1][r1]
+        board[8 - f1][r1] = ''
+    else:
+        return True
     
 
+def checkKnight(r1, f1, r2, f2):
+    global board, turn
+    if abs(r2 - r1) > 2 or abs(f2 - f1) > 2:
+        return False
+    if abs(r2 - r1) == abs(f2 - f1):
+        return False
+    if r1 == r2 or f1 == f2:
+        return False
+    if turn % 2 == 1:
+        if board[8 - f2][r2].isupper():
+            return False
+    else:
+        if board[8 - f2][r2].islower():
+            return False
+    return True
+
+def checkBishop(r1, f1, r2, f2):
+    global board, turn
+    dr = r2 - r1
+    df = f2 - f1
+    if abs(dr) != abs(df) or dr == 0:
+        return False
+    xStep = 1 if df > 0 else -1
+    yStep = 1 if dr > 0 else -1
+    for i in range(1, abs(dr)):
+        col = r1 + i * yStep
+        row = 8 - (f1 + i * xStep)
+        if board[row][col] != "":
+            return False
+    if turn % 2 == 1:
+         if board[8 - f2][r2].isupper():
+              return False
+    else:
+         if board[8 - f2][r2].islower():
+             return False
+    return True
+
+def checkQueen(r1, f1, r2, f2):
+    return checkRook(r1, f1, r2, f2) or checkBishop(r1, f1, r2, f2)
+
+def checkKing(r1, f1, r2, f2):
+    global board, turn
+    dr = abs(r2 - r1)
+    df = abs(f2 - f1)
+    if dr > 1 or df > 1 or (dr == 0 and df == 0):
+        return False
+    if turn % 2 == 1:
+        if board[8 - f2][r2].isupper():
+            return False
+        else:
+            if board[8 - f2][r2].islower():
+                return False
+            
+    return True
+    
+    
+    
 turn = 1
 
 run = True
