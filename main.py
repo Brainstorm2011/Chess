@@ -170,11 +170,17 @@ def checkPawn(r1, f1, r2, f2):
             return True
         else: 
             if f1 == (4.5 - (2.5 * parity)) and f1 + (2 * parity) == f2:
+                if turn % 2 == 1:
+                    if board[8 - f2][r2].isupper():
+                        return False
+                else:
+                    if board[8 - f2][r2].islower():
+                        return False
                 return True
             else:
                 return False
     else: 
-        if board[8 - f2][r2] != '' and (board[8 - f2][r2].islower() * parity):
+        if board[8 - f2][r2] != '':
             if f1 + (1 * parity) == f2 and (r1 + 1 == r2 or r1 - 1 == r2):
                 return True
             else:
