@@ -263,9 +263,7 @@ def checkKing(r1, f1, r2, f2):
                 return False
             
     return True
-    
-    
-    
+
 turn = 1
 
 run = True
