@@ -1,9 +1,12 @@
 import pygame as pg
 
 pg.init()
-screen = pg.display.set_mode((640, 640))
 
-DARK, LIGHT = (0, 130, 163), (0, 190, 185)
+font = pg.font.SysFont(None, 40)
+
+screen = pg.display.set_mode((680, 680))
+
+DARK, LIGHT, WHITE = (0, 130, 163), (0, 190, 185), (255, 255, 255)
 
 HOME_ROW = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
 
@@ -37,7 +40,7 @@ for i in range(8):
             board[i].append("")
 
 def createBoard():
-    global DARK, LIGHT
+    global DARK, LIGHT, WHITE
     
     xPos = 0
     yPos = 0
@@ -49,6 +52,24 @@ def createBoard():
             xPos += 80
         yPos += 80
         xPos = 0
+    
+    xPos = 30
+    yPos = 645
+    
+    files = 'abcdefgh'
+    for char in files:
+        text = font.render(char, True, WHITE)
+        screen.blit(text, (xPos, yPos))
+        xPos += 80
+    
+    xPos = 650
+    yPos = 30
+        
+    ranks = '87654321'
+    for char in ranks:
+        text = font.render(char, True, WHITE)
+        screen.blit(text, (xPos, yPos))
+        yPos += 80
         
 def drawPieces(screen, board):
     for ranIdx, rank in enumerate(board):
