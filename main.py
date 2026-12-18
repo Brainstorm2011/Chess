@@ -120,14 +120,17 @@ def checkEnd(piece, start, end):
     r2, f2 = end[0], int(end[1])
     r2 = letters.index(r2)
     movePossible = True
-    if piece.lower() == "p":
-        movePossible = checkPawn(r1, f1, r2, f2)
-    elif piece.lower() == "r":
-        movePossible = checkRook(r1, f1, r2, f2)
-    elif piece.lower() == "n":
-        movePossible = checkKnight(r1, f1, r2, f2)
-    else:
-        pass
+    match piece.lower():
+        case 'p':
+            movePossible = checkPawn(r1, f1, r2, f2)
+        case 'r':
+            movePossible = checkRook(r1, f1, r2, f2)
+        case 'n':
+            movePossible = checkKnight(r1, f1, r2, f2)
+        case 'b':
+            movePossible = checkBishop(r1, f1, r2, f2)
+        case _:
+            pass
     if movePossible:
         board[8 - f2][r2] = board[8 - f1][r1]
         board[8 - f1][r1] = ''
@@ -201,7 +204,7 @@ def checkBishop(r1, f1, r2, f2):
     global board, turn
     dr = r2 - r1
     df = f2 - f1
-    if abs(dr) != abs(df):
+    if abs(dr) != abs(df) or dr == 0:
         return False
     xStep = 1 if df > 0 else -1
     yStep = 1 if dr > 0 else -1
