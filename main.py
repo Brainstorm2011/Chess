@@ -1,12 +1,9 @@
 import pygame as pg
 
 pg.init()
+screen = pg.display.set_mode((640, 640))
 
-font = pg.font.SysFont(None, 40)
-
-screen = pg.display.set_mode((680, 680))
-
-DARK, LIGHT, WHITE = (0, 130, 163), (0, 190, 185), (255, 255, 255)
+DARK, LIGHT = (0, 130, 163), (0, 190, 185)
 
 HOME_ROW = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
 
@@ -40,7 +37,7 @@ for i in range(8):
             board[i].append("")
 
 def createBoard():
-    global DARK, LIGHT, WHITE
+    global DARK, LIGHT
     
     xPos = 0
     yPos = 0
@@ -52,24 +49,6 @@ def createBoard():
             xPos += 80
         yPos += 80
         xPos = 0
-    
-    xPos = 30
-    yPos = 645
-    
-    files = 'abcdefgh'
-    for char in files:
-        text = font.render(char, True, WHITE)
-        screen.blit(text, (xPos, yPos))
-        xPos += 80
-    
-    xPos = 650
-    yPos = 30
-        
-    ranks = '87654321'
-    for char in ranks:
-        text = font.render(char, True, WHITE)
-        screen.blit(text, (xPos, yPos))
-        yPos += 80
         
 def drawPieces(screen, board):
     for ranIdx, rank in enumerate(board):
@@ -104,21 +83,18 @@ def drawPieces(screen, board):
 
 def getMove(turn):
     global board
-    move = input(f"Enter the algebraic notaation for piece movement including starting square i.e. Ng1f3: ")
-    if len(move) != 5:
-        print("Not a valid move")
+    piece = input(f"Enter the algebraic piece letter for {"white" if turn % 2 == 1 else "black"}'s turn: ")
+    if len(piece) != 1:
+        print("Not a valid piece")
         getMove(turn)
         return False
-    piece, start, end = [move[0], move[1] + move[2], move[3] + move[4]]
-    if turn % 2 == 1:
-        piece = piece.upper()
-    else:
-        piece = piece.lower()
+    start = input(f"Enter piece's algebraic location i.e. g3: ")
     if len(start) != 2 or checkStart(piece, start):
         print("Not a valid location for that piece")
         getMove(turn)
         return False
-    if len(start) != 2 or checkEnd(piece, start, end):
+    end = input(f"Enter piece's algebraic location to move to i.e. c7: ")
+    if len(start) != 2 or checkEnd(start, end):
         print("Not a valid location for that piece")
         getMove(turn)
         return False
@@ -128,125 +104,22 @@ def checkStart(piece, start):
     r, f = start[0], int(start[1])
     letters = 'abcdefgh'
     r = letters.index(r)
-    if board[8 - f][r] == piece:
+    if board[8 - f][8 - r] == piece:
         return False
     else:
         return True
     
-def checkEnd(piece, start, end):
+def checkEnd(start, end):
     global board
     r1, f1 = start[0], int(start[1])
     letters = 'abcdefgh'
     r1 = letters.index(r1)
     r2, f2 = end[0], int(end[1])
     r2 = letters.index(r2)
-    movePossible = True
-    match piece.lower():
-        case 'p':
-            movePossible = checkPawn(r1, f1, r2, f2)
-        case 'r':
-            movePossible = checkRook(r1, f1, r2, f2)
-        case 'n':
-            movePossible = checkKnight(r1, f1, r2, f2)
-        case 'b':
-            movePossible = checkBishop(r1, f1, r2, f2)
-        case 'q':
-            movePossible = checkQueen(r1, f1, r2, f2)
-        case _:
-            pass
-    if movePossible:
-        board[8 - f2][r2] = board[8 - f1][r1]
-        board[8 - f1][r1] = ''
-    else:
-        return True
+    board[8 - f2][8 - r2] = board[8 - f1][8 - r1]
+    board[8 - f1][8 - r1] = ''
     
-def checkPawn(r1, f1, r2, f2):
-    global board, turn
-    parity = 1 if turn % 2 == 1 else -1
-    if r1 == r2 and board[8 - f2][r2] == '':
-        if f1 + (1 * parity) == f2:
-            return True
-        else: 
-            if f1 == (4.5 - (2.5 * parity)) and f1 + (2 * parity) == f2:
-                return True
-            else:
-                return False
-    else: 
-        if board[8 - f2][r2] != '' and (board[8 - f2][r2].islower() * parity):
-            if f1 + (1 * parity) == f2 and (r1 + 1 == r2 or r1 - 1 == r2):
-                return True
-            else:
-                return False
-        else:
-            return False
-        
-def checkRook(r1, f1, r2, f2):
-    global board, turn
-    whiteTurn = (turn % 2 == 1)
 
-    if (r1 == r2) == (f1 == f2):
-        return False
-    if r1 == r2:
-        fStep = 1 if f2 > f1 else -1
-        for k in range(1, abs(f2 - f1)):
-            row = 8 - (f1 + k * fStep)
-            if board[row][r1] != "":
-                return False
-    else:
-        row = 8 - f1
-        rStep = 1 if r2 > r1 else -1
-        for k in range(1, abs(r2 - r1)):
-            col = r1 + k * rStep
-            if board[row][col] != "":
-                return False
-            
-    destPiece = board[8 - f2][r2]
-    if destPiece != "":
-        if destPiece.isupper() == whiteTurn:
-            return False
-
-    return True
-
-def checkKnight(r1, f1, r2, f2):
-    global board, turn
-    if abs(r2 - r1) > 2 or abs(f2 - f1) > 2:
-        return False
-    if abs(r2 - r1) == abs(f2 - f1):
-        return False
-    if r1 == r2 or f1 == f2:
-        return False
-    if turn % 2 == 1:
-        if board[8 - f2][r2].isupper():
-            return False
-    else:
-        if board[8 - f2][r2].islower():
-            return False
-    return True
-
-def checkBishop(r1, f1, r2, f2):
-    global board, turn
-    dr = r2 - r1
-    df = f2 - f1
-    if abs(dr) != abs(df) or dr == 0:
-        return False
-    xStep = 1 if df > 0 else -1
-    yStep = 1 if dr > 0 else -1
-    for i in range(1, abs(dr)):
-        col = r1 + i * yStep
-        row = 8 - (f1 + i * xStep)
-        if board[row][col] != "":
-            return False
-    if turn % 2 == 1:
-         if board[8 - f2][r2].isupper():
-              return False
-    else:
-         if board[8 - f2][r2].islower():
-             return False
-    return True
-
-def checkQueen(r1, f1, r2, f2):
-    return checkRook(r1, f1, r2, f2) or checkBishop(r1, f1, r2, f2)
-    
 turn = 1
 
 run = True
@@ -267,7 +140,7 @@ while run:
         if e.type == pg.QUIT:
             run = False
             
-    turn += 2
+    turn += 1
 
     pg.display.flip()
             
