@@ -125,6 +125,8 @@ def checkEnd(piece, start, end):
         movePossible = checkPawn(r1, f1, r2, f2)
     elif piece.lower() == "r":
         movePossible = checkRook(r1, f1, r2, f2)
+    elif piece.lower() == "n":
+        movePossible = checkKnight(r1, f1, r2, f2)
     else:
         pass
     if movePossible:
@@ -182,8 +184,18 @@ def checkRook(r1, f1, r2, f2):
 
 def checkKnight(r1, f1, r2, f2):
     global board, turn
-    if abs(r1 - r2) > 2 or abs(f1, f2) > 2:
+    if abs(r2 - r1) > 2 or abs(f2 - f1) > 2:
         return False
+    if abs(r2 - r1) == abs(f2 - f1):
+        return False
+    if r1 == r2 or f1 == f2:
+        return False
+    if turn % 2 == 1:
+        if board[8 - f2][r2].isupper():
+            return False
+    else:
+        if board[8 - f2][r2].islower():
+            return False
     return True
     
 turn = 1
