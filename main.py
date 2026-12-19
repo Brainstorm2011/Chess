@@ -120,11 +120,11 @@ def getMove():
         piece = piece.lower()
     if len(start) != 2 or checkStart(piece, start):
         print("Not a valid location for that piece")
-        getMove(turn)
+        getMove()
         return False
     if len(start) != 2 or checkEnd(piece, start, end):
         print("Not a valid location for that piece")
-        getMove(turn)
+        getMove()
         return False
 
 def checkStart(piece, start):
