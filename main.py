@@ -111,7 +111,7 @@ def getMove():
         run = False
     if len(move) != 5:
         print("Not a valid move")
-        getMove(turn)
+        getMove()
         return False
     piece, start, end = [move[0], move[1] + move[2], move[3] + move[4]]
     if turn % 2 == 1:
